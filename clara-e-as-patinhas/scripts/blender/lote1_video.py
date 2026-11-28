@@ -216,6 +216,13 @@ def shot_for(sname, t, s0, s1):
 
 
 def camera(scene, t, tc=None):
+    if os.environ.get('THUMB_CAM'):   # thumbnail still only: fixed camera "x,y,z,tx,ty,tz,lens"
+        v = [float(x) for x in os.environ['THUMB_CAM'].split(',')]; cam = scene.camera
+        cam.location = v[:3]; cam.data.lens = v[6]
+        cam.rotation_euler = (Vector(v[3:6]) - Vector(v[:3])).to_track_quat('-Z', 'Y').to_euler()
+        f = bpy.data.objects.get('ep2_focus')
+        if f: f.location = v[3:6]
+        return
     sname, s0, s1 = section(tc if tc is not None else t)
     if tc is not None and section(t)[0] != sname:
         t = tc
@@ -263,7 +270,8 @@ if __name__ == '__main__':
     if args[0] == 'stills':
         setup(int(os.environ.get('PILOT_PCT', '100'))); sc = bpy.context.scene
         for f in args[2:]:
-            sc.frame_set(int(f)); sc.render.filepath = f'{args[1]}_{int(f):05d}.png'; bpy.ops.render.render(write_still=True)
+            sc.frame_set(int(f))
+            sc.render.filepath = f'{args[1]}_{int(f):05d}.png'; bpy.ops.render.render(write_still=True)
     elif args[0] == 'render':
         s0, s1, outdir = int(args[1]), int(args[2]), args[3]
         setup(int(os.environ.get('PILOT_PCT', '100'))); sc = bpy.context.scene; os.makedirs(outdir, exist_ok=True)

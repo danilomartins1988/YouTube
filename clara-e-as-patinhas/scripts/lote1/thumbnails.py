@@ -15,7 +15,8 @@ im = ImageEnhance.Color(im).enhance(1.12)
 im.save(f'{OUT}/thumb_universal_notext.jpg', quality=90)
 for lg, txt in TXT.items():
     t = im.copy(); d = ImageDraw.Draw(t); words = txt.split(' ')
-    lines = [' '.join(words[:len(words) // 2 + len(words) % 2]), ' '.join(words[len(words) // 2 + len(words) % 2:])] if len(words) > 1 else [txt]
+    if ',' in txt: lines = [txt.split(',', 1)[0] + ',', txt.split(',', 1)[1].strip()]
+    else: lines = [' '.join(words[:len(words) // 2 + len(words) % 2]), ' '.join(words[len(words) // 2 + len(words) % 2:])] if len(words) > 1 else [txt]
     for i, (ln, col, sz) in enumerate(zip(lines, ('#FFFFFF', '#FFC81A'), (96, 112))):
         f = ImageFont.truetype(F7, sz)
         while d.textlength(ln, font=f) > 520 and sz > 40: sz -= 4; f = ImageFont.truetype(F7, sz)
