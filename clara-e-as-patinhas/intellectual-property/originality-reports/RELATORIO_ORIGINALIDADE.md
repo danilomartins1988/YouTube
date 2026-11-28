@@ -60,3 +60,6 @@ Fontes: YouTube (1ª página, BR), Apple Music (API pública BR/US/MX). Brutos: 
 | Au Au Ayra / Woof Woof Ayra / Guau Guau Ayra | só homônimos ("Ayra Starr", cantora) e "Woof Woof Doggy" genérico | baixo |
 | Naná Patinhas / Nana Patitas / Nana Little Paws | nenhum conflito direto | baixo |
 Ausência de resultado não é garantia jurídica.
+
+## Toby — "Roda, roda, rodou!" (2026-11-28)
+Decisão do proprietário substitui "Gira, gira, girou" (proximidade com samba conhecido). Nova busca: ver `reports/LOTE1_TOBY_RODA.md` (PT risco baixo; EN trocado para "twirl" por já existirem "Spin Spin Spin (Around)"; ES mantém "Gira, gira, giró", evitando "Rueda, rueda"). Nenhum resultado ≠ liberação jurídica.

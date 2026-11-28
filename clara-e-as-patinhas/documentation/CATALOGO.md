@@ -7,3 +7,13 @@
 | CAT-003 | **Pata Pata Patatá** (piloto do Aditivo 01) | músicas PT/EN/ES + instrumental prontas; **vídeo universal renderizado** (PT original, EN/ES como faixas de áudio) — aguardando aprovação do proprietário; QC em `reports/QC_PILOTO_PATA.md` | `music/masters/pata_pata_patata_{pt,en,es}_final.*`, `pata_pata_patata_instrumental.*`, `music/lyrics/pata-pata-patata*.md` | xote; título/gancho mantidos pelo proprietário (risco avaliado e aceito em 2026-11-27) |
 
 Nenhum arquivo foi apagado; tomadas intermediárias estão em `music/masters/archive/` (MP3).
+
+## Lote 1 (2026-11-28)
+
+| Código | Música | Status | Arquivos | Notas |
+|---|---|---|---|---|
+| CAT-004 | **Au Au Ayra** | músicas PT/EN/ES aprovadas pelo proprietário ("Aprovado"); vídeo universal renderizado — QC em `reports/QC_LOTE1_au-au-ayra.md` | `music/masters/lote1/au-au-ayra/`, `music/lyrics/lote1/au-au-ayra.md` | forró/xote, refrão B |
+| CAT-005 | **Miau Miau Milo** | idem — `reports/QC_LOTE1_miau-miau-milo.md` | `music/masters/lote1/miau-miau-milo/` | título EN provisório "Milo the Kitty Says Meow" (evita "Meow Meow Milo", já existente) |
+| CAT-006 | **Naná Patinhas** | idem — `reports/QC_LOTE1_nana-patinhas.md` | `music/masters/lote1/nana-patinhas/` | ninar; ES = `es_v2` (versos 1–2 refeitos) |
+| CAT-007 | **Pula Pula Pandora** | refrões A e C aguardando escolha do proprietário | `music/masters/lote1/pula-pula-pandora/` | em espera |
+| CAT-008 | ~~Toby Gira Girou~~ → **Roda, Roda, Toby** | **decisão do proprietário 2026-11-28: gancho trocado de "Gira, gira, girou" para "Roda, roda, rodou!"** (motivo: proximidade com samba conhecido e sentido religioso de "gira"). 2 novas propostas de refrão (baião, trompete suave) aguardando escolha | `music/lyrics/lote1/toby-roda-roda.md`, `music/masters/lote1/toby-roda-roda/chorus_{A,B}.wav`; versão antiga arquivada em `music/masters/lote1/toby-gira-girou/` | títulos: PT "Roda, Roda, Toby" · EN "Twirly-Whirly Toby" · ES "¡Gira, Gira, Toby!" (ver `reports/LOTE1_REFRAOS.md`) |

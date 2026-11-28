@@ -118,3 +118,4 @@ Linhas automáticas de geração em `music/masters/lote1/*` (11 tomadas, ~245 s)
 ### Lote 1 — músicas completas PT/EN/ES (Au Au Ayra, Miau Miau Milo, Naná Patinhas), 2026-11-28
 17 gerações (3 PT completas, 6 refrões EN/ES + 2 tomadas de teste, 6 EN/ES completas, 1 inpainting ES): **≈ US$ 3,72 (preço de lista, ~25.000 créditos)**; teto US$ 4,00. Nota: o inpainting foi contado como música inteira (pior caso). Whisper ≈ US$ 0,10. Detalhes: `reports/LOTE1_REFRAOS.md`.
 | 2026-11-28 | ElevenLabs Eleven Music (music_v2_5) | 1 geração chorus A, 22 s | ~324 créditos (estimado) | ~US$ 0.05 (preço de lista API; débito real no plano do proprietário) |
+| 2026-11-28 | ElevenLabs Eleven Music (music_v2_5) | 1 geração chorus B, 22 s | ~324 créditos (estimado) | ~US$ 0.05 (preço de lista API; débito real no plano do proprietário) |
