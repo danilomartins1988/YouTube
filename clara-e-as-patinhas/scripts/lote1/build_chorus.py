@@ -15,6 +15,8 @@ ARR = {
                     "light finger snaps", "light acoustic bass", "tiptoeing cat-like feel"],
  'pula-pula-pandora': ["bright cheerful Brazilian marchinha rhythm, light and bouncy", "xylophone is the lead instrument and carries the hook",
                        "hand claps", "light snare brushes", "small brass section, very soft", "acoustic bass"],
+ 'toby-roda-roda': ["playful Brazilian baiao groove, light and bouncy", "triangle and soft zabumba", "soft muted trumpet plays little funny fills",
+                    "sanfona accordion chords", "light acoustic bass", "gentle humour", "the word 'roda' is sung clearly and joyfully"],
  'toby-gira-girou': ["playful Brazilian baiao groove, light and bouncy", "triangle and soft zabumba", "soft muted trumpet plays little funny fills",
                      "sanfona accordion chords", "light acoustic bass", "gentle humour"],
  'nana-patinhas': ["very calm gentle lullaby", "soft felt piano and fingerpicked ukulele", "no drums, no percussion", "soft sustained strings pad, very quiet",
