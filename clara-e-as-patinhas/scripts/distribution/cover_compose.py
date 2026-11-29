@@ -1,6 +1,6 @@
 """Capa oficial do single (3000x3000) a partir do still renderizado no Blender (cover_render.py).
 Só texto em Fredoka (OFL): título + nome do artista. Sem logotipo, URL, data ou preço (Apple Music Style Guide 7.3).
-Saída: PNG RGB 8 bits sRGB sem perfil ICC embutido (Spotify: 24 bits por pixel, sem perfis embutidos) + JPG q95 + prévias 64/300 px.
+Saída: PNG RGB 8 bits sRGB sem perfil ICC embutido (Spotify: 24 bits por pixel, sem perfis embutidos) + prévias 64/300 px.
   python3 cover_compose.py PLATE.png OUTDIR"""
 import os, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
@@ -44,7 +44,7 @@ for slug, (title, small) in VARIANTS.items():
     text_block(im, ARTIST, 2740, 250, '#FFC81A', '#5C331A', 16)
     name = f'nana-patinhas_cover_{slug}_3000'
     im.save(f'{outdir}/{name}.png', optimize=True)          # RGB 8 bits, sem ICC
-    im.save(f'{outdir}/{name}.jpg', quality=95, subsampling=0)
+    if os.environ.get('JPG_DIR'): im.save(f"{os.environ['JPG_DIR']}/{name}.jpg", quality=95, subsampling=0)  # JPG fora do git
     im.resize((300, 300), Image.LANCZOS).save(f'{outdir}/{name.replace("_3000", "_preview300")}.png')
     im.resize((64, 64), Image.LANCZOS).save(f'{outdir}/{name.replace("_3000", "_preview64")}.png')
 print(sorted(os.listdir(outdir)))

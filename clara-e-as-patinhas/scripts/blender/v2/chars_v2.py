@@ -412,9 +412,10 @@ def add_fur(o, d, lmax, low=False, group=None):
     st = ps.settings; st.name = f"{o.name}_{d['name']}"
     st.type = 'HAIR'; st.use_advanced_hair = True; st.emit_from = 'FACE'; st.use_emit_random = True; st.use_even_distribution = True
     st.count = int(d['count'] * (0.5 if low else 1.0))
-    L = d['len'] * lmax; st.hair_length = L
+    L = d['len'] * lmax
     st.normal_factor = d['normal'] * L; st.factor_random = d['rnd'] * L * 0.5; st.tangent_factor = 0.0
     st.object_align_factor = (0.0, d['back'] * L, -d['down'] * L)
+    st.hair_length = L          # must come LAST: with advanced hair the velocities define the length; this rescales them
     st.child_type = 'INTERPOLATED'; st.child_percent = 2; st.rendered_child_count = int(d['children'] * (0.5 if low else 1.0))
     st.clump_factor = d['clump']; st.clump_shape = 0.1
     st.roughness_1 = d['rough']; st.roughness_1_size = 1.0; st.roughness_endpoint = d['rough'] * 0.7; st.roughness_end_shape = 1.0
