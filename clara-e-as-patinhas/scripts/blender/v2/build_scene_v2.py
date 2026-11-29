@@ -68,8 +68,8 @@ def grass_patch(C):
     w = np.clip((2.5 - np.abs(P[:, 0])) / 0.6, 0, 1) * np.clip((2.1 - np.abs(P[:, 1] + 0.2)) / 0.6, 0, 1)
     set_vgroup(o, 'dens', w)
     ps = o.modifiers.new('grass', 'PARTICLE_SYSTEM').particle_system; st = ps.settings; st.name = 'v2_grass'
-    st.type = 'HAIR'; st.count = 18000 if LOW else 90000; st.hair_length = 0.026
-    st.use_advanced_hair = True; st.normal_factor = 0.026; st.factor_random = 0.012
+    st.type = 'HAIR'; st.count = 18000 if LOW else 90000
+    st.use_advanced_hair = True; st.normal_factor = 0.018; st.factor_random = 0.008; st.hair_length = 0.018
     st.child_type = 'INTERPOLATED'; st.rendered_child_count = 4 if LOW else 9; st.child_percent = 1
     st.roughness_1 = 0.004; st.roughness_endpoint = 0.006; st.clump_factor = -0.2; st.child_length = 0.8; st.child_length_threshold = 0.5
     st.root_radius = 1.0; st.tip_radius = 0.0; st.radius_scale = 0.0016; st.use_close_tip = True
@@ -103,7 +103,8 @@ def set_dressing(C):
     k = 0
     for (x, y, s) in [(-1.25, -1.25, 1.0), (1.3, -1.3, 1.1), (-0.95, -1.75, 0.9), (1.0, -1.85, 0.8), (-1.6, -0.6, 1.2),
                       (1.65, -0.55, 1.1), (-0.6, -2.05, 0.8), (0.55, -2.15, 0.85), (-1.9, 0.4, 1.2), (1.95, 0.5, 1.2),
-                      (-0.3, -1.45, 0.55), (0.32, -1.5, 0.6), (-0.15, -1.1, 0.45), (0.2, -1.05, 0.45)]:
+                      (-0.3, -1.45, 0.55), (0.32, -1.5, 0.6), (-0.62, -0.95, 0.5), (0.66, -0.9, 0.55),
+                      (-0.48, -0.78, 0.35), (0.5, -0.8, 0.38), (-0.85, -1.05, 0.6), (0.9, -1.1, 0.6)]:
         flower(C, (x, y), cols[k % len(cols)], 40 + k, s); k += 1
     bush(C, (-1.15, 0.95, 0), 1.2, 1); bush(C, (1.2, 1.0, 0), 1.25, 2, (0.8, 0.65, 1.0)); bush(C, (-1.7, -1.4, 0), 1.0, 3, (1.0, 0.85, 0.35))
     bush(C, (1.75, -1.45, 0), 1.0, 4); bush(C, (0.0, 1.55, 0), 1.0, 5, (1.0, 0.7, 0.45))
@@ -129,14 +130,14 @@ def lights():
 def render_settings():
     sc = bpy.context.scene; r = sc.render
     r.engine = 'CYCLES'; c = sc.cycles
-    c.samples = 160; c.adaptive_threshold = 0.012; c.use_adaptive_sampling = True; c.use_denoising = True
+    c.samples = 100; c.adaptive_threshold = 0.015; c.use_adaptive_sampling = True; c.use_denoising = True
     c.max_bounces = 6; c.diffuse_bounces = 3; c.glossy_bounces = 3; c.transmission_bounces = 6; c.transparent_max_bounces = 12
     c.caustics_reflective = False; c.caustics_refractive = False; c.sample_clamp_indirect = 6.0; c.blur_glossy = 1.0
     c.use_persistent_data = True
     sc.cycles_curves.shape = 'THICK'; sc.cycles_curves.subdivisions = 2
     r.resolution_x, r.resolution_y, r.resolution_percentage = 1920, 1080, 100; r.fps = 30
     r.use_motion_blur = False
-    sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = 0.15
+    sc.view_settings.view_transform = 'Filmic'; sc.view_settings.look = 'Medium High Contrast'; sc.view_settings.exposure = -0.5
     sc.use_nodes = False   # (v1 compositor vignette off; grading done by the view transform)
     cam = sc.camera; cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 2.8; cam.data.sensor_width = 36
     r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.image_settings.compression = 30

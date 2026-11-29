@@ -69,7 +69,7 @@ CLARA_EXPR = {
 }
 
 PET_EXPR = {   # dogs + cat: lids, jaw (0..1), ears (rot x forward/back, spread), head tilt
-    'feliz':      dict(lid=0.1, lidlo=0.45, jaw=0.55, ears=(-8, 0), head=(0, 6, 0)),
+    'feliz':      dict(lid=-0.05, lidlo=0.22, jaw=0.45, ears=(-8, 0), head=(0, 6, 0)),
     'curioso':    dict(lid=-0.05, lidlo=0.0, jaw=0.0, ears=(-18, -8), head=(0, 18, 4)),
     'surpreso':   dict(lid=-0.2, lidlo=-0.1, jaw=0.7, ears=(-22, 10), head=(-6, 0, 0)),
     'carinho':    dict(lid=0.45, lidlo=0.5, jaw=0.15, ears=(22, 15), head=(4, -10, 0)),

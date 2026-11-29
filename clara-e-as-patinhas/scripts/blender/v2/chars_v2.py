@@ -49,11 +49,11 @@ def ayra_v2_pattern(P, N, part):
     warp = np.stack([fbm(P, 6.0, seed=201, oct=3), fbm(P, 6.0, seed=202, oct=3), fbm(P, 6.0, seed=203, oct=3)], 1) - 0.5
     Q = P + 0.05 * warp
     patch = fbm(Q, 8.0, seed=211, oct=4)
-    m = smooth(0.52, 0.57, patch)
+    m = smooth(0.585, 0.625, patch)
     if part in ('head', 'snout', 'ear'):
         m = m * 0.45
     marble = fbm(Q, 20.0, seed=227, oct=3)
-    merle = mix(m1, m2, smooth(0.38, 0.68, marble))
+    merle = mix(m1, m2, smooth(0.5, 0.8, marble) * 0.7)
     isl = smooth(0.70, 0.74, fbm(Q, 30.0, seed=223, oct=2))
     merle = mix(merle, red, isl * 0.9)
     base = mix(red, red_d, smooth(0.45, 0.8, fbm(P, 12.0, seed=231, oct=2)) * 0.5)
@@ -77,7 +77,7 @@ def ayra_v2_pattern(P, N, part):
     if part == 'tail':
         w = np.maximum(w, smooth(0.60, 0.65, y))
     # ragged white edges (fur-like)
-    w = np.clip(w + (fbm(P, 45.0, seed=241, oct=2) - 0.5) * 0.5 * (w > 0.02) * (w < 0.98), 0, 1)
+    w = np.clip(w + (fbm(P, 45.0, seed=241, oct=2) - 0.5) * 0.25 * (w > 0.02) * (w < 0.98), 0, 1)
     return mix(col, white, w)
 
 
@@ -138,9 +138,9 @@ def make_eye(prefix, arm, side, c, radii, yaw, eyemat, lidmat, coll_, lash_mat=N
     # rest pose = OPEN: upper lid edge at +LID_UP deg above the eye centre, lower lid edge at -LID_LO deg
     ru = Matrix.Rotation(math.radians(-LID_UP), 3, 'X'); rl = Matrix.Rotation(math.radians(LID_LO), 3, 'X')
     lid = uv_sphere(f'{prefix}_lid', coll_, 48, 24, keep=lambda v: v.z > -0.12, bulge=lambda v: ru @ v)
-    lid.scale = Vector(radii) * 1.07; lid.rotation_euler = R; lid.location = c; lid.data.materials.append(lidmat)
+    lid.scale = Vector(radii) * 1.07; lid.location = c; lid.data.materials.append(lidmat)   # lids NOT yawed: level edges
     lo = uv_sphere(f'{prefix}_lidlo', coll_, 48, 24, keep=lambda v: v.z < 0.12, bulge=lambda v: rl @ v)
-    lo.scale = Vector(radii) * 1.06; lo.rotation_euler = R; lo.location = c; lo.data.materials.append(lidmat)
+    lo.scale = Vector(radii) * 1.06; lo.location = c; lo.data.materials.append(lidmat)
     for o, b in ((eb, f'eye_{side}'), (co, f'eye_{side}'), (lid, f'lid_{side}'), (lo, f'lidlo_{side}')):
         bind_rigid(o, arm, b)
     if lash_mat is not None:
@@ -149,7 +149,7 @@ def make_eye(prefix, arm, side, c, radii, yaw, eyemat, lidmat, coll_, lash_mat=N
             ph = math.radians(-78 + 156 * k / 8)
             v = ru @ Vector((math.sin(ph) * 0.995, -math.cos(ph) * 0.995, -0.10))
             v = Vector((v.x * radii[0] * 1.09, v.y * radii[1] * 1.09, v.z * radii[2]))
-            pts.append(c + R.to_matrix() @ v)
+            pts.append(c + v)
         # outer-corner flick (cute, stylised), outer side = +x for L
         outer = pts[-1] if (pts[-1] - c).x * x > 0 else pts[0]
         flick = outer + Vector((0.006 * x, 0.002, 0.007))
@@ -326,7 +326,7 @@ def build_dog_v2(name, C):
             bind_rigid(n, arm, o.parent_bone if o.parent_bone in arm.data.bones else 'head')
             keep.append(n)
     # eyes
-    er = hr[0] * (0.23 if name == 'pandora' else 0.27) * 1.02
+    er = hr[0] * (0.23 if name == 'pandora' else 0.27) * (0.96 if name == 'ayra' else 1.02)
     eyecol = {'ayra': ((0.62, 0.86, 0.98), (0.25, 0.55, 0.85)), 'milo': ((0.75, 0.88, 0.35), (0.25, 0.6, 0.22)),
               'pandora': ((0.22, 0.13, 0.09), (0.07, 0.04, 0.03)), 'tifa': ((0.28, 0.17, 0.1), (0.08, 0.05, 0.03))}[name]
     eyem = eye_material(f'{name}_eye', eyecol[0], eyecol[1], sclera=(0.2, 0.13, 0.1), iris_r=0.86,
@@ -339,7 +339,7 @@ def build_dog_v2(name, C):
         c = Vector(arm.data.bones[f'eye_{s}'].head_local)
         Pb = verts_np(body); near = np.linalg.norm(Pb[:, [0, 2]] - np.array([c.x, c.z]), axis=1) < er * 0.35
         ys = Pb[near][:, 1].min() if near.any() else c.y
-        c = Vector((c.x, ys + er * 0.5, c.z))      # front of the eyeball ~0.45 r in front of the face surface
+        c = Vector((c.x, ys + er * 0.72, c.z))     # front of the eyeball ~0.25 r in front of the face surface
         # move the eye/lid bones to the new (sunk) centre
         bpy.context.view_layer.objects.active = arm; bpy.ops.object.mode_set(mode='EDIT')
         for bn in (f'eye_{s}', f'lid_{s}', f'lidlo_{s}'):
@@ -695,10 +695,10 @@ def build_clara_v2(C):
             V, F = evaluated_geom(get(s), inv); geoms.append((V, F)); items.append((s, V))
         if g == 'skin':   # chubby cheeks + little fingers
             for x in (1, -1):
-                o = ellipsoid(f'x_cheek{x}', (0.084 * x, -0.082, 0.774), (0.046, 0.026, 0.036), collection=tmp)
+                o = ellipsoid(f'x_cheek{x}', (0.08 * x, -0.08, 0.772), (0.045, 0.02, 0.034), collection=tmp)
                 V, F = evaluated_geom(o, I); geoms.append((V, F)); items.append(('cheek_x', V))
                 s = 'L' if x == 1 else 'R'
-                for k, yk in enumerate((-0.018, -0.006, 0.006, 0.018)):
+                for k, yk in enumerate(() if True else (-0.018, -0.006, 0.006, 0.018)):   # finger nubs read badly: mitten hands kept
                     ln = 0.026 - 0.004 * abs(k - 1.5)
                     o = capsule(f'x_f{s}{k}', (0.185 * x, yk, 0.374), (0.188 * x, yk * 1.1, 0.374 - ln), 0.0052, 0.0047, collection=tmp)
                     V, F = evaluated_geom(o, I); geoms.append((V, F)); items.append((f'finger_{s}', V))
@@ -719,11 +719,11 @@ def build_clara_v2(C):
             vg_b.add([i], float(k[i]), 'REPLACE'); vg_h.add([i], float(1 - k[i]), 'REPLACE')
     # materials
     skin, _, _ = groups['skin']; P = verts_np(skin)
-    base = np.array(hexc('f6d2bc')); blush = np.array(hexc('f4a4a0'))
+    base = np.array(hexc('f3c4a6')); blush = np.array(hexc('f0928e'))
     col = np.tile(base, (len(P), 1)).astype(float)
     for x in (1, -1):
         d = np.linalg.norm((P - np.array((0.092 * x, -0.11, 0.776))) * np.array([1, 1.4, 1.2]), axis=1)
-        col = mix(col, blush, 0.6 * np.exp(-(d / 0.02) ** 2))
+        col = mix(col, blush, 0.75 * np.exp(-(d / 0.022) ** 2))
     d = np.linalg.norm(P - np.array((0, -0.155, 0.79)), axis=1); col = mix(col, np.array(hexc('f2b8a6')), 0.35 * np.exp(-(d / 0.012) ** 2))
     ca = skin.data.color_attributes.new('skin_col', 'FLOAT_COLOR', 'POINT')
     for i, c in enumerate(col):
