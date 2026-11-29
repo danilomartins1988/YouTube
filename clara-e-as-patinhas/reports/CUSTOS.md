@@ -143,3 +143,4 @@ Pod encerrado (terminate) em 2026-11-29.
 | **Total GPU do lote 1** | | **≈ US$ 2,42** |
 | ElevenLabs — Toby completo (linhas automáticas acima) | PT v1 + PT v2 (inpainting) + refrão/música EN + refrão/música ES + refrão ES v2 | ≈ US$ 1,33 (teto US$ 1,50) + Whisper ≈ US$ 0,02 |
 Pod encerrado (terminate).
+| 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração full pt_v1, 110 s | ~1652 créditos (estimado) | ~US$ 0.28 (preço de lista API; débito real no plano do proprietário) |

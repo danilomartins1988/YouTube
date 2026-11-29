@@ -23,7 +23,8 @@ SEC = [(s['name'], s['start_ms'] / 1000, s['end_ms'] / 1000) for s in TM['sectio
 DUR = TM['duration_ms'] / 1000; END_T = DUR + 1.0
 CAST = ('clara', 'ayra', 'pandora', 'tifa', 'milo')
 POS = {'clara': (0.0, 0.62), 'ayra': (-0.78, 0.0), 'pandora': (-0.4, -0.32), 'tifa': (0.38, -0.32), 'milo': (0.78, 0.0)}
-STAR = {'au-au-ayra': 'ayra', 'miau-miau-milo': 'milo', 'nana-patinhas': None}[SONG]
+STAR = {'au-au-ayra': 'ayra', 'miau-miau-milo': 'milo', 'nana-patinhas': None, 'toby-roda-roda': 'tifa', 'pula-pula-pandora': 'pandora'}[SONG]
+TOBY = SONG == 'toby-roda-roda'
 LULL = SONG == 'nana-patinhas'
 BASE_Z = {}
 
@@ -242,6 +243,69 @@ def lull_world(t):
     bpy.data.objects['lull_moon'].location = (3.4, 11.0, 0.1 + 2.4 * ease(seg(t, 15.0, 150.0)))
 
 
+def toby_pose(name, arm, A, t, sname, s0, s1, beat, line, bl):
+    """'Roda, Roda, Toby': Toby spins on 'roda, roda, rodou', wobbles dizzy and plops down on 'opa!'; friends hop, Clara claps."""
+    dog = name != 'clara'; star = name == 'tifa'; spin = 0.0; mouth = None; lb = line % 4
+    if sname.startswith('chorus'):
+        sway(A, arm, t, BPM, 0.6)
+        if star:
+            if lb in (0, 2):        # "Roda, roda, rodou!" - one full turn, a little bounce on each "roda"
+                spin = 360 * ease(seg(bl, 0.0, 3.2)); hop(A, arm, seg(bl % 1.0, 0.0, 0.9), height=0.025)
+                tail_wag(A, arm, t, freq=4.0, amp=40)
+            elif lb == 1:           # "O Toby rodou!" - proud little hop
+                hop(A, arm, seg(bl, 0.5, 1.6), height=0.07); tail_wag(A, arm, t, freq=4.5, amp=45)
+            else:                   # "Tontinho ficou! (opa!)" - dizzy wobble, then plops down
+                w = 2 * math.pi * 1.6 * t; k = 1 - ease(seg(bl, 2.6, 3.0))
+                A.rot('head', 12 * math.sin(w) * k, 0, 16 * math.cos(w) * k); A.rot('body', 0, 12 * math.sin(w + 1) * k, 0)
+                spin = 25 * math.sin(w * 0.5) * k
+                sit(A, arm, ease(seg(bl, 2.7, 3.1)) * (1 - ease(seg(bl, 3.6, 4.0))))
+                if 2.7 < bl < 3.4: mouth = 0.9
+        elif name == 'clara':
+            clap(A, arm, bl % 1.0)
+        else:                       # friends: hop when Toby finishes a turn, laugh on "opa!"
+            if lb in (0, 2) and 3.0 < bl < 3.9: hop(A, arm, seg(bl, 3.0, 3.9), height=0.04)
+            if lb == 3 and 2.8 < bl < 3.6: mouth = 0.7
+            tail_wag(A, arm, t, freq=3.0, amp=25)
+    elif sname.startswith('verse'):
+        v = int(sname[-1])
+        if star:
+            tail_wag(A, arm, t, freq=3.5, amp=35)
+            if v == 1:              # "devagar" - slow turns, one per bar
+                spin = 360 * ((beat / 4.0) % 1.0) if (line % 2 == 0) else 360 * ease(seg(bl, 0, 4))
+                from cp_motion import walk
+                walk(A, arm, (t * 1.2) % 1.0, amp=0.5)
+            elif v == 2:            # "depressa" - fast turns; "e caiu no chão... (pó!)" - flops on his side
+                if lb == 3:
+                    spin = 360 * ease(seg(bl, 0.0, 1.5)); k = ease(seg(bl, 1.6, 2.2)) * (1 - ease(seg(bl, 3.4, 4.0)))
+                    lie(A, arm, k); A.rot('body', 0, 55 * k, 0); A.rot('root', 0, 0, 0)
+                else:
+                    spin = 360 * ((beat / 2.0) % 1.0)
+                    from cp_motion import walk
+                    walk(A, arm, (t * 2.0) % 1.0, run=True, amp=0.7)
+            else:                   # "pra cá, pra lá" - half turns left / right
+                spin = 90 * math.sin(math.pi * (bl - 0.5) / 2.0)
+                hop(A, arm, seg(bl % 2.0, 0.0, 0.8), height=0.03)
+        else:
+            if dog: sway(A, arm, t, BPM, 0.35)
+            sx = POS['tifa'][0] - POS[name][0]; A.rot('head', 0, 0, max(-25, min(25, -28 * sx)))
+            if name == 'clara' and lb in (1, 3) and bl > 2.0: clap(A, arm, bl % 1.0)
+    elif sname == 'break':      # everybody twirls, one after the other
+        order = {'tifa': 0, 'ayra': 1, 'pandora': 2, 'milo': 3, 'clara': 4}[name]
+        b0 = 4.0 * order * 0.5
+        spin = 360 * ease(seg(beat, b0, b0 + 2.0)) + (360 * ease(seg(beat, 24.0, 28.0)) if star else 0)
+        if dog: hop(A, arm, seg(beat % 2.0, 0.0, 0.9), height=0.04)
+        else: arms_up(A, arm, 0.5 * bump(seg(beat % 4.0, 0.0, 4.0)))
+    elif sname == 'outro':
+        u = seg(t, s0, s1)
+        if name == 'clara': wave(A, arm, t, 'R', k=ease(seg(u, 0.1, 0.4)))
+        elif star:
+            spin = 360 * ease(seg(u, 0.05, 0.45)); sit(A, arm, ease(seg(u, 0.5, 0.6))); mouth = 0.8 * bump(seg(u, 0.5, 0.75))
+        else: tail_wag(A, arm, t, freq=3.0, amp=25)
+    elif sname == 'intro':
+        if name == 'clara': wave(A, arm, t, 'R', k=ease(seg(t, 0.3, 0.9)) * (1 - seg(t, 2.4, 2.9)))
+    return spin, mouth
+
+
 def pose(name, arm, t):
     A = Acc(); breathe(A, arm, t, rate=0.18 if LULL else 0.32)
     sname, s0, s1 = section(t)
@@ -255,6 +319,8 @@ def pose(name, arm, t):
             expr, mouth, place, lblink = lull_pet(name, arm, A, t)
         else:
             mouth, lblink, ks, kl, asleep = lull_clara(arm, A, t); expr = 'affectionate'
+    elif TOBY:
+        spin, mouth = toby_pose(name, arm, A, t, sname, s0, s1, beat, line, bl)
     elif sname == 'intro':
         if name == 'clara':
             wave(A, arm, t, 'R', k=ease(seg(t, 0.3, 0.9)) * (1 - seg(t, 2.4, 2.9)))
