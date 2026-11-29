@@ -75,3 +75,6 @@ Todos os cinco aparecem no piloto. Nada de nome, aparência, personalidade ou ac
 
 ## Decisão do proprietário (2026-11-28): prioridade é a música
 "Vamos mandar o render como está. O custo por enquanto é muito alto para o ganho. A qualidade precisa ser na música." O piloto "Pata Pata Patatá" segue com o render atual; testes de Cycles/IA de vídeo e artista 3D ficam adiados. O esforço de qualidade concentra-se em composição, canto e mixagem.
+
+## Decisão 2026-11-29: visual v1 mantido
+O proprietário decidiu **manter o visual v1** por enquanto. A v2 (teste comparativo em `reports/TESTE_VISUAL_V2.md`) fica guardada como candidata, sem uso em produção. O investimento em visual (v2 em GPU ou artista 3D) só será retomado **se o canal começar a ter audiência no YouTube**. Até lá: render em CPU com o elenco v1, sem gastos de GPU, e foco na música.
