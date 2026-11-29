@@ -128,3 +128,10 @@ Linhas automáticas de geração em `music/masters/lote1/*` (11 tomadas, ~245 s)
 | **Total GPU do lote 1** | teto US$ 3,00 | **≈ US$ 2,19** |
 | Toby "Roda, roda, rodou!" — 2 refrões | ElevenLabs, 2 × 21,6 s (linha automática acima) + Whisper | ≈ US$ 0,12 |
 Pod encerrado (terminate) em 2026-11-29.
+| 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração full pt_v1, 123 s | ~1845 créditos (estimado) | ~US$ 0.31 (preço de lista API; débito real no plano do proprietário) |
+| 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração full pt_v2, 123 s | ~1845 créditos (estimado) | ~US$ 0.31 (preço de lista API; débito real no plano do proprietário) |
+| 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração chorus en, 13 s | ~189 créditos (estimado) | ~US$ 0.03 (preço de lista API; débito real no plano do proprietário) |
+| 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração full en_v1, 123 s | ~1845 créditos (estimado) | ~US$ 0.31 (preço de lista API; débito real no plano do proprietário) |
+| 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração chorus es, 13 s | ~189 créditos (estimado) | ~US$ 0.03 (preço de lista API; débito real no plano do proprietário) |
+| 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração full es_v1, 123 s | ~1845 créditos (estimado) | ~US$ 0.31 (preço de lista API; débito real no plano do proprietário) |
+| 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração chorus es_v2, 13 s | ~189 créditos (estimado) | ~US$ 0.03 (preço de lista API; débito real no plano do proprietário) |
