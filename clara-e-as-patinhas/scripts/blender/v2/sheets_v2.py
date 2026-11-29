@@ -59,7 +59,7 @@ def expr_sheet(out):
             o = bpy.data.objects.get(f'clara_v2_eye_{s}_spark')
             if o:
                 o.scale = Vector(o.get('base_scale', tuple(o.scale))) * sk
-        aim((0.12, -0.42, 0.86), (0.0, 0.22, 0.79), 60, 5.6)
+        aim((0.1, -0.62, 0.84), (0.0, 0.1, 0.8), 55, 5.6)
         shot(os.path.join(out, f'expr_{i + 1:02d}_{name}.png'))
 
 

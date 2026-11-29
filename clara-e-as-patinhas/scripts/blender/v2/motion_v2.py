@@ -58,23 +58,23 @@ def spring_track(sig, dt, freq=2.5, zeta=0.3):
 # mouth {forma: peso}, gaze (graus lado, graus cima), head (rot x,y,z), spark (escala do brilho)
 CLARA_EXPR = {
     'neutro':       dict(lid=0.05, lidlo=0.1, brow=0.0, brow_in=0, mouth={}, gaze=(0, 0), head=(0, 0, 0)),
-    'alegria':      dict(lid=0.12, lidlo=0.55, brow=0.004, brow_in=-4, mouth={'smile': 1.0, 'open': 0.25}, gaze=(0, 0), head=(-3, 6, 0)),
+    'alegria':      dict(lid=0.1, lidlo=0.4, brow=0.004, brow_in=-4, mouth={'smile': 1.0, 'open': 0.25}, gaze=(0, 0), head=(-3, 6, 0)),
     'curiosidade':  dict(lid=-0.05, lidlo=0.05, brow=0.002, brow_in=0, brow_L=0.01, mouth={'O': 0.35}, gaze=(14, 4), head=(0, 14, 4)),
     'surpresa':     dict(lid=-0.22, lidlo=-0.15, brow=0.014, brow_in=-6, mouth={'O': 1.0}, gaze=(0, 3), head=(-7, 0, 0), spark=1.15),
-    'carinho':      dict(lid=0.38, lidlo=0.45, brow=0.004, brow_in=-10, mouth={'smile': 0.7}, gaze=(0, -6), head=(5, -11, 0)),
-    'sonolencia':   dict(lid=0.64, lidlo=0.12, brow=-0.003, brow_in=-5, mouth={'press': 0.3}, gaze=(0, -8), head=(9, 5, 0)),
-    'concentracao': dict(lid=0.25, lidlo=0.25, brow=-0.006, brow_in=14, mouth={'press': 1.0}, gaze=(-6, -12), head=(7, 0, 0)),
+    'carinho':      dict(lid=0.33, lidlo=0.5, brow=0.004, brow_in=-10, mouth={'smile': 0.7}, gaze=(0, -6), head=(5, -11, 0)),
+    'sonolencia':   dict(lid=0.5, lidlo=0.12, brow=-0.003, brow_in=-5, mouth={'press': 0.3}, gaze=(0, -8), head=(9, 5, 0)),
+    'concentracao': dict(lid=0.22, lidlo=0.2, brow=-0.006, brow_in=14, mouth={'press': 1.0}, gaze=(-6, -12), head=(7, 0, 0)),
     'encantamento': dict(lid=-0.12, lidlo=0.2, brow=0.009, brow_in=-12, mouth={'aww': 1.0}, gaze=(0, 7), head=(-5, 8, 0), spark=1.6),
-    'risada':       dict(lid=0.86, lidlo=0.85, brow=0.007, brow_in=-6, mouth={'laugh': 1.0}, gaze=(0, 0), head=(-11, 4, 0)),
+    'risada':       dict(lid=0.5, lidlo=0.9, brow=0.007, brow_in=-6, mouth={'laugh': 1.0}, gaze=(0, 0), head=(-11, 4, 0)),
 }
 
 PET_EXPR = {   # dogs + cat: lids, jaw (0..1), ears (rot x forward/back, spread), head tilt
-    'feliz':      dict(lid=-0.05, lidlo=0.22, jaw=0.45, ears=(-8, 0), head=(0, 6, 0)),
+    'feliz':      dict(lid=-0.05, lidlo=0.15, jaw=0.45, ears=(-8, 0), head=(0, 6, 0)),
     'curioso':    dict(lid=-0.05, lidlo=0.0, jaw=0.0, ears=(-18, -8), head=(0, 18, 4)),
     'surpreso':   dict(lid=-0.2, lidlo=-0.1, jaw=0.7, ears=(-22, 10), head=(-6, 0, 0)),
-    'carinho':    dict(lid=0.45, lidlo=0.5, jaw=0.15, ears=(22, 15), head=(4, -10, 0)),
-    'sono':       dict(lid=0.7, lidlo=0.1, jaw=0.0, ears=(18, 12), head=(10, 4, 0)),
-    'risada':     dict(lid=0.8, lidlo=0.8, jaw=0.9, ears=(-6, 6), head=(-10, 0, 0)),
+    'carinho':    dict(lid=0.38, lidlo=0.55, jaw=0.15, ears=(22, 15), head=(4, -10, 0)),
+    'sono':       dict(lid=0.55, lidlo=0.35, jaw=0.0, ears=(18, 12), head=(10, 4, 0)),
+    'risada':     dict(lid=0.45, lidlo=0.9, jaw=0.9, ears=(-6, 6), head=(-10, 0, 0)),
 }
 
 
@@ -102,7 +102,7 @@ def apply_clara_expr(A, e, blink=0.0, sing=0.0, sing_o=0.0):
     lid = e.get('lid', 0.0); lid = lid + (1.0 - lid) * blink
     for s, x in (('L', 1), ('R', -1)):
         A.rot(f'lid_{s}', 150 * lid, 0, 0)
-        A.rot(f'lidlo_{s}', -45 * e.get('lidlo', 0.0) * (1 - blink * 0.5), 0, 0)
+        A.rot(f'lidlo_{s}', -60 * e.get('lidlo', 0.0) * (1 - blink * 0.5), 0, 0)
         A.loc(f'brow_{s}', 0, 0, e.get('brow', 0.0) + e.get(f'brow_{s}', 0.0))
         A.rot(f'brow_{s}', 0, e.get('brow_in', 0.0) * x, 0)
         gx, gz = e.get('gaze', (0, 0))
@@ -122,7 +122,7 @@ def apply_pet_expr(A, e, blink=0.0, jaw_extra=0.0):
     lid = e.get('lid', 0.0); lid = lid + (1.0 - lid) * blink
     for s, x in (('L', 1), ('R', -1)):
         A.rot(f'lid_{s}', 150 * lid, 0, 0)
-        A.rot(f'lidlo_{s}', -40 * e.get('lidlo', 0.0) * (1 - blink * 0.5), 0, 0)
+        A.rot(f'lidlo_{s}', -60 * e.get('lidlo', 0.0) * (1 - blink * 0.5), 0, 0)
         ex, es = e.get('ears', (0, 0)); A.rot(f'ear_{s}', ex, 0, -es * x)
     hx, hy, hz = e.get('head', (0, 0, 0)); A.rot('head', hx, hy, hz)
     j = min(1.0, e.get('jaw', 0.0) + jaw_extra); A.rot('jaw', -22 * j, 0, 0)

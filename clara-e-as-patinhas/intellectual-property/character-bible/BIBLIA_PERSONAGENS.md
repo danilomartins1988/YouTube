@@ -67,4 +67,5 @@ Ayra "au, au, au" (médio, alegre) · Pandora "au, au" (agudo e delicado) · Tob
 | Mapas de marcações fixos (Ayra, Milo) | a criar com o canon v1 |
 | Rigs | ep. 001: rig simples (cabeça, orelhas, cauda, patas, boca, pálpebras). Premium: a definir |
 | Biblioteca de animações | ações do ep. 001 (respirar, piscar, abanar, pulinho, giro, palmas); faltam corrida, salto felino, miado, trompete etc. |
-| Canon congelado `assets/characters/canon/` | **ainda não** (só após escolha dos modelos finais e aprovação) |
+| Canon congelado `assets/characters/canon/` | v1 copiado como backup imutável (`v1_backup_2026-11-29/`). **v2 candidato** em `canon/v2/` (Aditivo 04, 2026-11-29): malha contínua, rig que deforma, olhos/boca novos, pelo de verdade. Congela só com aprovação do proprietário. Ver `BIBLIA_VISUAL_V2.md` e `canon/CHANGELOG.md` |
+| Expressões / movimentos v2 | `documentation/BIBLIOTECA_EXPRESSOES_V2.md` (8 da Clara + 6 dos bichinhos) e `documentation/BIBLIOTECA_MOVIMENTOS_V2.md` (testado / só pose / falta) |

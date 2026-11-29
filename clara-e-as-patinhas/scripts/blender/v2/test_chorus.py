@@ -231,16 +231,16 @@ def update(scene, depsgraph=None):
 def night():
     """Cozy night (Aditivo 04: moon, blue tones, golden fairy lights, no big black areas, faces readable)."""
     sc = bpy.context.scene
-    bpy.data.objects['sun'].data.energy = 0.35; bpy.data.objects['sun'].data.color = (0.62, 0.72, 1.0)
-    bpy.data.objects['ep2_rim'].data.energy = 1.0; bpy.data.objects['ep2_rim'].data.color = (0.6, 0.72, 1.0)
-    bpy.data.objects['ep2_fill'].data.energy = 160; bpy.data.objects['ep2_fill'].data.color = (0.5, 0.6, 1.0)
-    bpy.data.objects['v2_face_key'].data.energy = 85; bpy.data.objects['v2_face_key'].data.color = (1.0, 0.78, 0.5)
-    bpy.data.objects['v2_bounce'].data.energy = 22; bpy.data.objects['v2_bounce'].data.color = (1.0, 0.7, 0.45)
+    bpy.data.objects['sun'].data.energy = 0.12; bpy.data.objects['sun'].data.color = (0.55, 0.65, 1.0)   # moonlight
+    bpy.data.objects['ep2_rim'].data.energy = 0.45; bpy.data.objects['ep2_rim'].data.color = (0.55, 0.68, 1.0)
+    bpy.data.objects['ep2_fill'].data.energy = 70; bpy.data.objects['ep2_fill'].data.color = (0.45, 0.55, 1.0)
+    bpy.data.objects['v2_face_key'].data.energy = 45; bpy.data.objects['v2_face_key'].data.color = (1.0, 0.74, 0.45)
+    bpy.data.objects['v2_bounce'].data.energy = 10; bpy.data.objects['v2_bounce'].data.color = (1.0, 0.68, 0.4)
     w = sc.world.node_tree; bg = w.nodes['Background']
     for n in list(w.nodes):
         if n.bl_idname == 'ShaderNodeValToRGB':
             n.color_ramp.elements[0].color = (0.03, 0.05, 0.14, 1); n.color_ramp.elements[1].color = (0.008, 0.014, 0.06, 1)
-    bg.inputs['Strength'].default_value = 1.0
+    bg.inputs['Strength'].default_value = 0.55
     C = bpy.data.collections.new('V2_NIGHT'); sc.collection.children.link(C)
     from v2lib import emissive
     gold = emissive('fairy', (1.0, 0.78, 0.38), 25.0)
@@ -250,15 +250,15 @@ def night():
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.022, location=(x, 1.25, z)); o = bpy.context.active_object
         o.data.materials.append(gold); C.objects.link(o); sc.collection.objects.unlink(o)
         if k % 5 == 2:
-            l = bpy.data.lights.new(f'fairy{k}', 'POINT'); l.energy = 6; l.color = (1.0, 0.75, 0.4); l.shadow_soft_size = 0.05
+            l = bpy.data.lights.new(f'fairy{k}', 'POINT'); l.energy = 9; l.color = (1.0, 0.75, 0.4); l.shadow_soft_size = 0.05
             lo = bpy.data.objects.new(f'fairy{k}', l); C.objects.link(lo); lo.location = (x, 1.2, z - 0.05)
-    lan = bpy.data.lights.new('lantern', 'POINT'); lan.energy = 9; lan.color = (1.0, 0.7, 0.38); lan.shadow_soft_size = 0.12
+    lan = bpy.data.lights.new('lantern', 'POINT'); lan.energy = 14; lan.color = (1.0, 0.7, 0.38); lan.shadow_soft_size = 0.12
     lo = bpy.data.objects.new('lantern', lan); C.objects.link(lo); lo.location = (0.75, -0.55, 0.35)
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.04, location=(0.75, -0.55, 0.35)); o = bpy.context.active_object
     o.data.materials.append(emissive('lantern_glow', (1.0, 0.75, 0.4), 12.0)); o.visible_shadow = False
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.9, location=(-6.0, 24.0, 7.5)); o = bpy.context.active_object
     o.data.materials.append(emissive('moon', (0.95, 0.95, 0.85), 6.0))
-    sc.view_settings.exposure = 0.6
+    sc.view_settings.exposure = -0.2
 
 
 def setup():
@@ -313,7 +313,14 @@ if __name__ == '__main__':
         for f in a[2:]:
             sc.frame_set(int(f)); sc.render.filepath = f'{a[1]}_{int(f):04d}.png'; bpy.ops.render.render(write_still=True)
     elif a[0] == 'render':
-        s0, s1, outdir = int(a[1]), int(a[2]), a[3]; os.makedirs(outdir, exist_ok=True)
-        sc.frame_start = s0; sc.frame_end = s1; sc.render.filepath = os.path.join(outdir, 'f####')
-        sc.render.use_overwrite = False; sc.render.use_placeholder = True
-        bpy.ops.render.render(animation=True)
+        # frame-by-frame stills loop (an animation render with these handlers + persistent data hung after frame 1
+        # on the pod); resumable: existing frames are skipped; 'step' lets two processes interleave frames.
+        s0, s1, outdir = int(a[1]), int(a[2]), a[3]; step = int(a[4]) if len(a) > 4 else 1
+        os.makedirs(outdir, exist_ok=True); sc.cycles.use_persistent_data = bool(os.environ.get('V2_PERSIST'))
+        import time
+        for f in range(s0, s1 + 1, step):
+            p = os.path.join(outdir, f'f{f:04d}.png')
+            if os.path.exists(p) and os.path.getsize(p) > 0:
+                continue
+            t0 = time.time(); sc.frame_set(f); sc.render.filepath = p; bpy.ops.render.render(write_still=True)
+            print('FRAME', f, round(time.time() - t0, 1), flush=True)

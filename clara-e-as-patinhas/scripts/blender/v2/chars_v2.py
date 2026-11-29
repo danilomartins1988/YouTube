@@ -163,7 +163,7 @@ def make_eye(prefix, arm, side, c, radii, yaw, eyemat, lidmat, coll_, lash_mat=N
     if hl:
         s = radii[0] * hl_size
         h = uv_sphere(f'{prefix}_spark', coll_, 16, 8)
-        h.scale = (s, s * 0.5, s); h.location = c + R.to_matrix() @ Vector((radii[0] * 0.3, -radii[1] * 1.08, radii[2] * 0.38))
+        h.scale = (s, s * 0.5, s); h.location = c + R.to_matrix() @ Vector((radii[0] * 0.3, -radii[1] * 0.97, radii[2] * 0.36))   # under the lid radius: hidden when the eye closes
         h.data.materials.append(emissive('eye_spark', (1, 1, 1), 4.0))
         h.visible_shadow = False
         bind_rigid(h, arm, f'eye_{side}')
@@ -565,7 +565,7 @@ MOUTH_SHAPES = {   # width factor, upper(u), lower(u) relative to the mouth line
     'Basis': (1.0, lambda u: -0.0065 * (1 - u * u) + 0.0012, lambda u: -0.0065 * (1 - u * u) - 0.0012),
     'smile': (1.18, lambda u: -0.011 * (1 - u * u) + 0.0018, lambda u: -0.011 * (1 - u * u) - 0.0018),
     'open': (0.92, lambda u: 0.004 - 0.005 * (1 - u * u), lambda u: 0.004 - 0.005 * (1 - u * u) - 0.026 * (1 - u * u) ** 0.75),
-    'O': (0.46, lambda u: 0.011 * (1 - u * u) ** 0.5, lambda u: -0.015 * (1 - u * u) ** 0.5),
+    'O': (0.6, lambda u: 0.013 * (1 - u * u) ** 0.5, lambda u: -0.02 * (1 - u * u) ** 0.5),
     'laugh': (1.2, lambda u: 0.006 * u * u - 0.001, lambda u: 0.006 * u * u - 0.001 - 0.032 * (1 - u * u) ** 0.7),
     'press': (0.58, lambda u: 0.0012 + 0.001 * u * u, lambda u: -0.0012 + 0.001 * u * u),
     'aww': (0.72, lambda u: -0.004 * (1 - u * u), lambda u: -0.004 * (1 - u * u) - 0.013 * (1 - u * u) ** 0.8),
@@ -748,7 +748,7 @@ def build_clara_v2(C):
         n = curve_to_mesh(cu); bind_rigid(n, arm, s)
     # eyes
     eyem = eye_material('clara_eye', (0.62, 0.40, 0.2), (0.30, 0.16, 0.07), iris_r=0.6, pupil_r=0.27)
-    lidm = principled('clara_v2_lid', hexc('f3cbb4'), rough=0.5, sss=0.2, sss_scale=0.004)
+    lidm = principled('clara_v2_lid', hexc('f0bea0'), rough=0.5, sss=0.25, sss_scale=0.006)
     lash = principled('clara_v2_lash', (0.12, 0.06, 0.04), rough=0.5)
     for s, x in (('L', 1), ('R', -1)):
         c = Vector((0.058 * x, -0.112, 0.83))
