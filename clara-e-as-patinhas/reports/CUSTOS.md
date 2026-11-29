@@ -119,3 +119,12 @@ Linhas automáticas de geração em `music/masters/lote1/*` (11 tomadas, ~245 s)
 17 gerações (3 PT completas, 6 refrões EN/ES + 2 tomadas de teste, 6 EN/ES completas, 1 inpainting ES): **≈ US$ 3,72 (preço de lista, ~25.000 créditos)**; teto US$ 4,00. Nota: o inpainting foi contado como música inteira (pior caso). Whisper ≈ US$ 0,10. Detalhes: `reports/LOTE1_REFRAOS.md`.
 | 2026-11-28 | ElevenLabs Eleven Music (music_v2_5) | 1 geração chorus A, 22 s | ~324 créditos (estimado) | ~US$ 0.05 (preço de lista API; débito real no plano do proprietário) |
 | 2026-11-28 | ElevenLabs Eleven Music (music_v2_5) | 1 geração chorus B, 22 s | ~324 créditos (estimado) | ~US$ 0.05 (preço de lista API; débito real no plano do proprietário) |
+
+### Lote 1 — vídeos (Au Au Ayra, Miau Miau Milo, Naná Patinhas), 2026-11-28/29
+| Item | Detalhe | Custo |
+|---|---|---|
+| GPU — 2 pods RTX 4090 Secure (descartados: driver 595 caía para renderização por software) | 0,40 h + 0,79 h | ≈ US$ 1,07 |
+| GPU — pod RTX A5000 Community (US$ 0,16/h, 32 núcleos, driver 550) | 7,01 h: render dos 3 vídeos (~1,2 s/quadro por instância, 6 instâncias; ninar ≈ 4,5 s/quadro), correção de quadros de corte, stills de miniatura | ≈ US$ 1,12 |
+| **Total GPU do lote 1** | teto US$ 3,00 | **≈ US$ 2,19** |
+| Toby "Roda, roda, rodou!" — 2 refrões | ElevenLabs, 2 × 21,6 s (linha automática acima) + Whisper | ≈ US$ 0,12 |
+Pod encerrado (terminate) em 2026-11-29.
