@@ -5,7 +5,7 @@ Escopo definido pelo proprietário: **repetir o vídeo publicado**, sem música 
 ## Entregas (scratchpad da sessão, pasta `nana_1h/`, fora do git)
 | Item | Arquivo | Tamanho |
 |---|---|---|
-| Vídeo 1 h | `nana-patinhas_1h_pt_1080p.mp4`: 1920×1080, 30 fps, H.264 High (CRF 27, preset slow, tune animation, GOP 3 s), AAC 256k 48 kHz | **532 MB** (média 1,2 Mb/s: vídeo 0,93 + áudio 0,26) |
+| Vídeo 1 h | `nana-patinhas_1h_pt_1080p.mp4`: 1920×1080, 30 fps, H.264 High (CRF 28, preset slow, tune animation, GOP 3 s), AAC 256k 48 kHz | **475 MB** (média 1,07 Mb/s; refeito em CRF 28 para caber no limite de envio de 500 MB) |
 | Prévia | `nana_1h_preview.mp4`: 60 s, 720p, de 2:21,7 a 3:21,7 (passa pela 1ª emenda) | 4,6 MB |
 | Miniaturas | `thumb_1h_pt.jpg` ("1 HORA" + "NANÁ PATINHAS", lua e estrelas) e `thumb_1h_universal_notext.jpg`, 1280×720; cópias em `thumbnails/lote1/nana-patinhas-1h/` | 90 kB / 61 kB |
 | Kit | `youtube-kit/nana-patinhas-1h/KIT.md` (só PT) | |
@@ -33,7 +33,7 @@ Escopo definido pelo proprietário: **repetir o vídeo publicado**, sem música 
 | Tempo de processamento | encode das 2 unidades ≈ 6 min; áudio 1,5 min; montagem 5 s; QC completo 5,3 min. Nenhum serviço pago, nenhuma GPU, **0 créditos ElevenLabs**, nenhum Whisper (não há voz nova) |
 
 ## Nota honesta: 70/100 como produto "1 hora para dormir"
-O que funciona: música aprovada intacta, volume perfeitamente estável, sincronia exata, emendas sem clique, sem flash e sem tela preta, arquivo leve (532 MB) e montagem reprodutível em minutos.
+O que funciona: música aprovada intacta, volume perfeitamente estável, sincronia exata, emendas sem clique, sem flash e sem tela preta, arquivo leve (475 MB) e montagem reprodutível em minutos.
 Fraquezas conhecidas:
 1. **É a mesma música 22 vezes.** Não há arco de sono (variações instrumentais mais calmas, final mais suave); o vídeo não "desacelera" ao longo da hora. Risco real com a política de **conteúdo repetitivo** do YouTube para monetização (ver kit, seção 5).
 2. **A cada 2:42 a imagem clareia:** o vídeo publicado termina à noite e começa no fim de tarde, então cada emenda é um dissolve de 1,5 s de noite para fim de tarde. É suave, mas para um bebê dormindo com a tela ligada é uma mudança de luz recorrente. Para o uso "tela desligada" não importa.

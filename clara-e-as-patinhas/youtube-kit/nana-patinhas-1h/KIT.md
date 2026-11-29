@@ -13,7 +13,7 @@ O vídeo publicado (2:42, áudio PT aprovado em −14 LUFS) repetido **22 vezes 
 ## Arquivos (fora do git, no scratchpad da sessão, pasta `nana_1h/`)
 | Arquivo | Uso |
 |---|---|
-| `nana-patinhas_1h_pt_1080p.mp4` | Vídeo para upload: 1920×1080, 30 fps, 59:18, H.264 + AAC 256k, 532 MB |
+| `nana-patinhas_1h_pt_1080p.mp4` | Vídeo para upload: 1920×1080, 30 fps, 59:18, H.264 + AAC 256k, 475 MB |
 | `nana_1h_preview.mp4` | Prévia leve de 60 s (720p) em torno da 1ª emenda, só para revisão |
 | `thumb_1h_pt.jpg` | Miniatura principal ("1 HORA" + "NANÁ PATINHAS"), 1280×720 |
 | `thumb_1h_universal_notext.jpg` | Miniatura sem texto (alternativa) |
