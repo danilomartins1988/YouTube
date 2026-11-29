@@ -152,3 +152,12 @@ Pod encerrado (terminate).
 | 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração chorus en_v3, 12 s | ~174 créditos (estimado) | ~US$ 0.03 (preço de lista API; débito real no plano do proprietário) |
 | 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração chorus en_v4, 12 s | ~174 créditos (estimado) | ~US$ 0.03 (preço de lista API; débito real no plano do proprietário) |
 | 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração chorus en_v5, 14 s | ~206 créditos (estimado) | ~US$ 0.03 (preço de lista API; débito real no plano do proprietário) |
+
+## Distribuição em streaming: single "Naná Patinhas" (2026-11-29). Nada foi pago
+| Categoria | Item | Custo | Situação |
+|---|---|---|---|
+| Computação | render da capa 3000×3000 (CPU do container, cerca de 6 min) e processamento de áudio | US$ 0 | feito |
+| Licença de música IA | ElevenLabs **Creator**, exigido para "Music Streaming Distribution" (Starter = Prohibited, https://elevenlabs.io/music-terms, atualizado em 09/10/2026). Preço em https://elevenlabs.io/pricing (acesso em 2026-11-29): US$ 11 no 1º mês, depois US$ 22/mês; ou US$ 99 no 1º ano (oferta "Until Dec 1"), depois US$ 220/ano | US$ 0 a 99 | **decisão do proprietário**: o plano atual não foi verificado |
+| Distribuição | DistroKid Musician US$ 24,99/ano (recomendada) ou OFFstep Basic US$ 18/ano | US$ 18 a 24,99/ano | **decisão do proprietário** |
+| Content ID | não contratar | US$ 0 | recomendação |
+Detalhes em `distribution/RESUMO_PROPRIETARIO.md`.

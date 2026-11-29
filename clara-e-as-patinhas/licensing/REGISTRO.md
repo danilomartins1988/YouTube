@@ -55,3 +55,10 @@ Os logos, a paleta, o ícone e a thumbnail foram desenhados por código (`script
 | Letra "Cadê? Achou!" | Escrita nesta sessão a partir do rascunho do proprietário (`music/lyrics/cade-achou.md`). Original: só o formato genérico de pergunta e resposta "cadê?/achou!" é comum ao gênero. Nenhum verso, melodia ou tema de outra canção (incluindo "Sopa", da Palavra Cantada, e as canções conhecidas de "cadê/achou") | Do proprietário |
 | Música cantada | Eleven Music `music_v2_5`, song_id `qF8M4uoLJDxZImEDIrIZ`, plano `music/compositions/cade_achou_plan.json`, **sem** conditioning/referência de áudio. O prompt não cita artistas nem títulos. Master: `music/masters/cade_achou_final.wav` (-14 LUFS) | Mesmos termos e ressalvas de plano descritos acima |
 | Flor gigante, balde, chapéu de palha, patinhas nas casinhas | `scripts/blender/ep2_scene.py` (procedural) | Original |
+
+## Distribuição em streaming (2026-11-29)
+Relatório de direitos do primeiro single: `distribution/streaming/nana-patinhas/DIREITOS.md`.
+- **Eleven Music Terms** (atualizados em 09/10/2026), conferidos de novo:
+  - Starter: "Music Streaming Distribution: Prohibited". Creator ou superior: "Permitted".
+  - §1.5: o upgrade cobre as saídas que já estão na conta.
+- **Capa do single:** render dos assets procedurais do projeto (`scripts/distribution/cover_render.py`, que carrega `scripts/blender/lote1_video.py` sem alterá-lo) mais a fonte Fredoka (OFL). Sem imagens de terceiros.
