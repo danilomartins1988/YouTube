@@ -9,7 +9,8 @@ mkdir -p $F
 for i in $(seq 0 $((N-1))); do a=$((1+i*CH)); b=$((a+CH-1)); [ $b -gt $END ] && b=$END; [ $a -gt $END ] && break
   SONG=$SONG blender -b rendering/pilot_fast.blend -P scripts/blender/lote1_video.py -- render $a $b $F > $F/log_$i.txt 2>&1 & sleep ${STAGGER:-20}; done; wait
 for c in $CUTS; do SONG=$SONG PILOT_NOMB=1 blender -b rendering/pilot_fast.blend -P scripts/blender/lote1_video.py -- render $c $c $F > /dev/null 2>&1 & done; wait
-cd $J; echo "frames $(find $F -name 'f*.png' -size +10k | wc -l) / $END"
+cd $J; NF=$(find $F -name 'f*.png' -size +10k | wc -l); echo "frames $NF / $END"
+[ "$NF" -lt "$END" ] && { echo "INCOMPLETE: frames kept in $F, nothing encoded"; exit 1; }
 ffmpeg -v error -y -framerate 30 -i $F/f%05d.png -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -movflags +faststart ${SONG}_noaudio.mp4
 for lg in pt en es; do
   ffmpeg -v error -y -i ${SONG}_noaudio.mp4 -i audio_${SONG}_${lg}.flac -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -af apad -shortest ${SONG}_${lg}_1080p.mp4
