@@ -89,7 +89,7 @@ L_SHOTS = [  # (t0, t1, cam0, cam1, tgt0, tgt1, lens) - slow dolly/pan/push-ins,
 def lull_shot(t):
     for t0, t1, c0, c1, g0, g1, lens in L_SHOTS:
         if t0 <= t < t1:
-            u = ease(seg(t, t0, min(t1, END_T))) - 0.5; K = 0.5   # travel halved around the mid-point (calm, measured motion)
+            u = ease(seg(t, t0, min(t1, END_T))) - 0.5; K = 0.3   # travel reduced to 30 % around the mid-point (calm, measured motion)
             c0, c1, g0, g1 = Vector(c0), Vector(c1), Vector(g0), Vector(g1)
             return (c0 + c1) / 2 + (c1 - c0) * K * u, (g0 + g1) / 2 + (g1 - g0) * K * u, lens
     return Vector(L_SHOTS[-1][3]), Vector(L_SHOTS[-1][5]), L_SHOTS[-1][6]
