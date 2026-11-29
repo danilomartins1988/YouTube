@@ -32,19 +32,26 @@
 
 Rosto de um bichinho no plano baixo: ~150–250 px (v1: ~50–60 px). Na Clara em close, os olhos têm ~200 px de largura (v1: ~45 px).
 
-**Render:** RTX A4500 (driver 550, OptiX), ~37–48 s por quadro (pior nos planos com muito pelo na tela), 1 processo por vez (2 processos estouram os 30 GB de RAM do pod). Total do teste: _ver abaixo_.
+**Movimento** (diferença média entre quadros, 96×54 cinza, mesmo trecho): piloto 0,56 (mediana 0,55) → v2 2,67 (mediana 1,51; inclui os 3 cortes). O v2 se mexe ~3× mais (pulos, pisadas, giros, câmera em movimento) — adequado para música de brincar; para canções de ninar o ritmo teria de ser outro.
+
+**Render:** RTX A4500 Community (driver 550.100, smoke test OK: OptiX + CUDA detectados), ~37 s por quadro (até 48 s nos planos com muito pelo na tela); **1 processo por vez** (2 processos estouraram os 30 GB de RAM do pod e foram mortos). 532 quadros ≈ 5,6 h de GPU; pod inteiro (look-dev, folhas, tentativas) **6,42 h ≈ US$ 1,22**. MP4 final: 1920×1080, 30 fps, 532 quadros, 17,73 s, H.264 CRF 19 (teto 12 Mb/s), AAC 256k, **19,4 MB**.
 
 ## Nota pela matriz do Aditivo 04 (só critérios visuais)
 A música, a voz, a simplicidade, as versões internacionais e o preparo comercial são **os mesmos** nos dois (mesmo master), então não entram aqui. Pesos do aditivo; nota justificada.
 
 | Critério (peso) | Piloto / Naná (v1) | Teste v2 | Justificativa |
 |---|---:|---:|---|
-| Carisma dos personagens (15) | 9 | _ | _ |
-| Animação (10) | 5 | _ | _ |
-| Luz e arte (10) | 6 | _ | _ |
-| Sincronia (5) | 4 | _ | _ |
-| Técnica de vídeo (5) | 4 | _ | _ |
-| **Subtotal visual (45)** | **28 (62 %)** | _ | |
+| Carisma dos personagens (15) | 9 | **11,5** | v2: pelo de verdade (Pandora fofa em camadas, Toby sedoso com topete, Milo com bigodes no lugar), olhos com córnea e brilho, expressões legíveis (risada, carinho, surpresa), bichinhos 1,5–4× maiores na tela. Ainda perde pontos: Clara com cara de boneca de vinil (bochechas em "almofada", mãos-luva, pernas-tubo), merle da Ayra com aspecto de manchas lavadas, olhos fechados formam "bolinhas" |
+| Animação (10) | 5 | **6,5** | v2: antecipação, pulo que aterrissa no "TÁ", achatar/esticar, orelhas/cauda/cabelo atrasados (molas), giros com contragiro, piscar irregular, pele que dobra. Continua procedural (sem atuação de animador); patas sem IK; Clara tem pouca variação de pose |
+| Luz e arte (10) | 6 | **8** | v2: luz indireta real, contraluz no pelo, rostos com luz de beleza, profundidade de campo, grama de fios e primeiro plano; cor Filmic sem estourar. Fundo (casa, árvores, casinhas) ainda é o v1 de primitivas; o still noturno lê mais como "anoitecer" do que noite fechada |
+| Sincronia (5) | 4 | **4** | mesma grade de batidas; acentos visuais (pulos, palmas) caem nas sílabas; lip-sync continua estilizado (envelope da voz) |
+| Técnica de vídeo (5) | 4 | **4,5** | ambos 1080p nativos e limpos; v2 com denoise sem ruído visível nos quadros conferidos e sem rastro nos cortes; custo de render ~10× maior |
+| **Subtotal visual (45)** | **28 (62 %)** | **34,5 (77 %)** | |
+
+**O que não deu para julgar aqui:** reação de crianças de 1–3 anos; legibilidade num celular real; como fica depois da recompressão do YouTube; cintilação fina do pelo em telas grandes (conferida só por amostragem de quadros e pela folha de contato, não por revisão quadro a quadro).
 
 ## Veredito honesto
-_(preenchido após assistir ao vídeo final)_
+- **A melhoria é perceptível**, sobretudo nos bichinhos (pelo, olhos, tamanho na tela), na luz e no enquadramento — basta ver `comparativo_04_t330.jpg` e `comparativo_05_t416.jpg`. Pelos critérios visuais: **62 % → 77 %**.
+- **Não é nível de estúdio competitivo (meta ≥ 90)**. Os limites restantes são de *modelagem* da Clara e de *atuação*, que procedural + GPU barata não resolvem: rosto e mãos precisariam de escultura e rig facial feitos por um artista 3D (~US$ 0,8–3 mil para o elenco, estimativa de mercado, não cotação) e cenas de atuação de um animador.
+- **Custo:** o padrão v2 custa ~38 s de GPU por quadro → um episódio de 2,5 min ≈ 45–50 h de RTX A4500 ≈ **US$ 9–10** (v1: < US$ 1). Dá para cair pela metade com 64 amostras e pelo mais leve nos planos abertos.
+- **Recomendação:** o proprietário assiste ao `comparativo_lado_a_lado.mp4` e decide: (a) aprovar o v2 como canon e refazer "Pata Pata Patatá" no padrão v2 (~US$ 10 de GPU), (b) pedir uma rodada v2.1 grátis focada na Clara (rosto sem "almofadas", mãos com dedos de verdade, pernas com joelho visível) antes de escalar, ou (c) autorizar artista 3D. Nenhum episódio foi refeito.

@@ -169,3 +169,10 @@ Detalhes em `distribution/RESUMO_PROPRIETARIO.md`.
 | **Total GPU do lote 1** | | **≈ US$ 2,66** |
 | ElevenLabs — Pandora completa (linhas automáticas acima) | PT + EN + ES (110 s cada) + 6 refrões curtos (EN refeito: entrava 1 compasso atrasado) | ≈ US$ 0,98 (teto US$ 1,50) + Whisper ≈ US$ 0,02 |
 Pod encerrado (terminate).
+
+### Visual v2 — teste comparativo (Aditivo 04), 2026-11-29
+| Item | Detalhe | Custo |
+|---|---|---|
+| GPU — pod RTX A4500 Community (US$ 0,19/h, driver 550.100; smoke test `nvidia-smi` + OptiX/CUDA OK) | 6,42 h: look-dev (3 quadros × 2), folhas do canon (expressões, poses, line-up, noite), render Cycles de 532 quadros 1080p (~37 s/quadro, 1 processo), encode | **≈ US$ 1,22** (teto US$ 4,00) |
+| Perdas incluídas acima | ~0,5 h: processos mortos por falta de RAM (2–4 processos no pod de 30 GB) e uma rodada de quadros refeita após corrigir as pálpebras | — |
+Pod encerrado (terminate). Saldo RunPod após o encerramento: US$ 4,88 (inclui gastos de outras tarefas no mesmo período). Nenhum outro serviço pago.

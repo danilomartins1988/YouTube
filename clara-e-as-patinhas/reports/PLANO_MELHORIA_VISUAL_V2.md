@@ -36,7 +36,7 @@ Restrição do proprietário: **sem gastos extras** (sem artista 3D, sem nuvem c
 - Host anterior com `cuInit 999` e 4090 Secure com driver 595 evitados. Usado **RTX A4500 Community, driver 550.100**; smoke test antes de tudo: `nvidia-smi` + Blender detectou OptiX e CUDA.
 - Cycles 1080p, 100 amostras + denoise OptiX: ~40 s/quadro com 1 processo; 2 processos em paralelo no mesmo pod (o limite de 30 GB de RAM derrubou 4 processos).
 - Custo e horas reais: ver `reports/CUSTOS.md` e `reports/TESTE_VISUAL_V2.md`.
-- **Projeção para um episódio de 2,5 min (4.500 quadros) no padrão v2:** ~25–50 h de GPU A4500 ≈ **US$ 5–10** por episódio (vs. US$ 0,20–0,70 no v1 EEVEE). Formas de baixar: 64 amostras, 2 GPUs por pod, render de pelo só nos planos próximos.
+- **Projeção para um episódio de 2,5 min (4.500 quadros) no padrão v2:** ~45–50 h de GPU A4500 (~38 s/quadro medidos no teste) ≈ **US$ 9–10** por episódio (vs. US$ 0,20–0,70 no v1 EEVEE). Formas de baixar: 64 amostras, 2 GPUs por pod, render de pelo só nos planos próximos.
 
 ## 4. O que ainda exigiria investimento (se o proprietário quiser nível "estúdio")
 - **Artista 3D (escultura, retopologia, rig facial com blendshapes, mãos e pelo "groomado" à mão)** para os 5 personagens: estimativa de mercado (não é cotação) **US$ 150–600 por personagem** usando o v2 como referência, ou US$ 300–1.500 do zero → **~US$ 0,8 mil–3 mil** para o elenco.
