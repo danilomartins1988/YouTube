@@ -135,3 +135,11 @@ Pod encerrado (terminate) em 2026-11-29.
 | 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração chorus es, 13 s | ~189 créditos (estimado) | ~US$ 0.03 (preço de lista API; débito real no plano do proprietário) |
 | 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração full es_v1, 123 s | ~1845 créditos (estimado) | ~US$ 0.31 (preço de lista API; débito real no plano do proprietário) |
 | 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração chorus es_v2, 13 s | ~189 créditos (estimado) | ~US$ 0.03 (preço de lista API; débito real no plano do proprietário) |
+
+### Correção do vídeo Naná Patinhas (movimento) + música completa do Toby, 2026-11-29
+| Item | Detalhe | Custo |
+|---|---|---|
+| GPU — pod RTX A4500 Community (US$ 0,19/h, driver 550) | 1,21 h: prévia 5 fps, 2 renders completos (sem motion blur, ~250 quadros/min), stills de miniatura | ≈ US$ 0,23 (teto da correção US$ 0,60) |
+| **Total GPU do lote 1** | | **≈ US$ 2,42** |
+| ElevenLabs — Toby completo (linhas automáticas acima) | PT v1 + PT v2 (inpainting) + refrão/música EN + refrão/música ES + refrão ES v2 | ≈ US$ 1,33 (teto US$ 1,50) + Whisper ≈ US$ 0,02 |
+Pod encerrado (terminate).
