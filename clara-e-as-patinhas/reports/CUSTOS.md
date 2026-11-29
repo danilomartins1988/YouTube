@@ -161,3 +161,11 @@ Pod encerrado (terminate).
 | Distribuição | DistroKid Musician US$ 24,99/ano (recomendada) ou OFFstep Basic US$ 18/ano | US$ 18 a 24,99/ano | **decisão do proprietário** |
 | Content ID | não contratar | US$ 0 | recomendação |
 Detalhes em `distribution/RESUMO_PROPRIETARIO.md`.
+
+### Roda, Roda, Toby (vídeo) + Pula Pula Pandora (música + vídeo), 2026-11-29
+| Item | Detalhe | Custo |
+|---|---|---|
+| GPU — pod RTX A4500 Community (US$ 0,19/h) | 1,24 h: render Toby (~68 quadros/min, com motion blur), render Pandora (2×: 1ª passada perdida por falta de memória), correção de quadros de corte dos dois, stills de miniatura | ≈ US$ 0,24 (teto US$ 0,80 por vídeo) |
+| **Total GPU do lote 1** | | **≈ US$ 2,66** |
+| ElevenLabs — Pandora completa (linhas automáticas acima) | PT + EN + ES (110 s cada) + 6 refrões curtos (EN refeito: entrava 1 compasso atrasado) | ≈ US$ 0,98 (teto US$ 1,50) + Whisper ≈ US$ 0,02 |
+Pod encerrado (terminate).

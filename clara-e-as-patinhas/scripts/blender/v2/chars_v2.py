@@ -319,6 +319,10 @@ def build_dog_v2(name, C):
                 if m.type in ('DISPLACE', 'PARTICLE_SYSTEM'):
                     n.modifiers.remove(m)
             n.parent = None; n.matrix_world = inv @ o.matrix_world
+            if s.startswith('bow'):   # Pandora's bow: sit ON the long fur, not under it
+                hc = Vector((hx, hy, hz)); d = (n.matrix_world.translation - hc).normalized()
+                n.matrix_world = Matrix.Translation(d * 0.03) @ n.matrix_world
+                n.scale = n.scale * 1.35
             bind_rigid(n, arm, o.parent_bone if o.parent_bone in arm.data.bones else 'head')
             keep.append(n)
     # eyes
@@ -344,7 +348,7 @@ def build_dog_v2(name, C):
         eyes.append((c, er))
         make_eye(f'{name}_v2_eye_{s}', arm, s, c, (er, er * 0.95, er * 1.05), 22 * x, eyem, lidm, C, hl_size=0.2)
     # fur
-    hairmat = fur_material(f'{name}_fur', img, gain=1.05 if name != 'pandora' else 1.0)
+    hairmat = fur_material(f'{name}_fur', img, gain=1.05 if name != 'pandora' else 1.25)
     body.data.materials.append(hairmat)
     lenmap = fur['lenmap']
     lab = np.array([plabels[k] for k in pv]); wl = np.array([wnames[k] for k in pv])
@@ -380,7 +384,7 @@ def build_dog_v2(name, C):
     for sysd in fur['systems']:
         add_fur(body, sysd, lmax, LOWRES, group=sysd.get('group'))
     for n, im, kind in rigid_fur:
-        hm = fur_material(f'{n.name}_fur', im, gain=1.05 if name != 'pandora' else 1.0)
+        hm = fur_material(f'{n.name}_fur', im, gain=1.05 if name != 'pandora' else 1.25)
         n.data.materials.append(hm)
         sd = dict(fur['systems'][0]); sd['len'] = sd['len'] * lenmap.get(kind, 0.5); sd['count'] = 900 if kind == 'ear' else 600
         sd['name'] = 'coat'; sd['children'] = 14
@@ -691,7 +695,7 @@ def build_clara_v2(C):
             V, F = evaluated_geom(get(s), inv); geoms.append((V, F)); items.append((s, V))
         if g == 'skin':   # chubby cheeks + little fingers
             for x in (1, -1):
-                o = ellipsoid(f'x_cheek{x}', (0.086 * x, -0.086, 0.776), (0.048, 0.03, 0.04), collection=tmp)
+                o = ellipsoid(f'x_cheek{x}', (0.084 * x, -0.082, 0.774), (0.046, 0.026, 0.036), collection=tmp)
                 V, F = evaluated_geom(o, I); geoms.append((V, F)); items.append(('cheek_x', V))
                 s = 'L' if x == 1 else 'R'
                 for k, yk in enumerate((-0.018, -0.006, 0.006, 0.018)):
