@@ -25,6 +25,7 @@ CAST = ('clara', 'ayra', 'pandora', 'tifa', 'milo')
 POS = {'clara': (0.0, 0.62), 'ayra': (-0.78, 0.0), 'pandora': (-0.4, -0.32), 'tifa': (0.38, -0.32), 'milo': (0.78, 0.0)}
 STAR = {'au-au-ayra': 'ayra', 'miau-miau-milo': 'milo', 'nana-patinhas': None, 'toby-roda-roda': 'tifa', 'pula-pula-pandora': 'pandora'}[SONG]
 TOBY = SONG == 'toby-roda-roda'
+PANDORA = SONG == 'pula-pula-pandora'
 LULL = SONG == 'nana-patinhas'
 BASE_Z = {}
 
@@ -306,6 +307,56 @@ def toby_pose(name, arm, A, t, sname, s0, s1, beat, line, bl):
     return spin, mouth
 
 
+def pandora_pose(name, arm, A, t, sname, s0, s1, beat, line, bl):
+    """'Pula Pula Pandora': Pandora hops on every 'pula', crouches on 'um, dois, tres' and does a big jump on 'pulou!';
+    tiny jumps (v1), big jumps (v2), jump-and-spin (v3). Friends join the big jump, Clara claps."""
+    dog = name != 'clara'; star = name == 'pandora'; spin = 0.0; mouth = None; lb = line % 4
+    if sname.startswith('chorus'):
+        sway(A, arm, t, BPM, 0.5)
+        if star:
+            tail_wag(A, arm, t, freq=4.0, amp=35)
+            if lb in (0, 1, 3):     # "Pula, pula, pula, Pandora/agora!" - a hop on each "pula"
+                for b0 in (0.0, 1.0, 2.0):
+                    if b0 <= bl < b0 + 0.85: hop(A, arm, seg(bl, b0, b0 + 0.85), height=0.07)
+                if bl > 3.0: mouth = 0.8 * bump(seg(bl, 3.0, 3.9))
+            else:                   # "Um, dois, tres... pulou!" - three little crouches, then the BIG jump
+                if bl < 2.8: sit(A, arm, 0.35 * bump(seg(bl % 1.0, 0.0, 0.9)))
+                else: hop(A, arm, seg(bl, 2.8, 4.0), height=0.2); mouth = 0.9 * bump(seg(bl, 2.9, 3.6))
+        elif name == 'clara':
+            if lb == 2 and bl >= 2.8: hop(A, arm, seg(bl, 2.8, 4.0), height=0.08); arms_up(A, arm, bump(seg(bl, 2.8, 4.0)))
+            else: clap(A, arm, bl % 1.0)
+        else:
+            if lb == 2 and bl >= 2.8: hop(A, arm, seg(bl, 2.85, 3.9), height=0.08)   # everybody jumps on "pulou!"
+            tail_wag(A, arm, t, freq=3.0, amp=25)
+    elif sname.startswith('verse'):
+        v = int(sname[-1])
+        if star:
+            tail_wag(A, arm, t, freq=4.0, amp=35)
+            if v == 1:              # tiny little jumps on every beat
+                hop(A, arm, seg(bl % 1.0, 0.0, 0.85), height=0.025)
+            elif v == 2:            # big high jumps, every two beats
+                hop(A, arm, seg(bl % 2.0, 0.1, 1.7), height=0.16)
+                if lb in (1, 3) and bl > 3.0: mouth = 0.8 * bump(seg(bl, 3.0, 3.9))
+            else:                   # "pula e gira" - jump and spin
+                u = seg(bl % 2.0, 0.1, 1.6); hop(A, arm, u, height=0.1); spin = 360 * ease(u)
+        else:
+            if dog: sway(A, arm, t, BPM, 0.35)
+            sx = POS['pandora'][0] - POS[name][0]; A.rot('head', 0, 0, max(-25, min(25, -28 * sx)))
+            if name == 'clara' and lb in (1, 3) and bl > 2.0: clap(A, arm, bl % 1.0)
+    elif sname == 'break':
+        if dog: hop(A, arm, seg(bl % 1.0, 0.0, 0.85), height=0.05 if not star else 0.09)
+        if name == 'clara': spin = 360 * ease(seg(beat, 8.0, 11.0))
+        if star: spin = 360 * ease(seg(beat, 12.0, 14.0))
+    elif sname == 'outro':
+        u = seg(t, s0, s1)
+        if name == 'clara': wave(A, arm, t, 'R', k=ease(seg(u, 0.1, 0.4)))
+        elif star: hop(A, arm, seg(u, 0.4, 0.8), height=0.2); mouth = 0.8 * bump(seg(u, 0.5, 0.8))
+        else: tail_wag(A, arm, t, freq=3.0, amp=25)
+    elif sname == 'intro':
+        if name == 'clara': wave(A, arm, t, 'R', k=ease(seg(t, 0.3, 0.9)) * (1 - seg(t, 2.4, 2.9)))
+    return spin, mouth
+
+
 def pose(name, arm, t):
     A = Acc(); breathe(A, arm, t, rate=0.18 if LULL else 0.32)
     sname, s0, s1 = section(t)
@@ -321,6 +372,8 @@ def pose(name, arm, t):
             mouth, lblink, ks, kl, asleep = lull_clara(arm, A, t); expr = 'affectionate'
     elif TOBY:
         spin, mouth = toby_pose(name, arm, A, t, sname, s0, s1, beat, line, bl)
+    elif PANDORA:
+        spin, mouth = pandora_pose(name, arm, A, t, sname, s0, s1, beat, line, bl)
     elif sname == 'intro':
         if name == 'clara':
             wave(A, arm, t, 'R', k=ease(seg(t, 0.3, 0.9)) * (1 - seg(t, 2.4, 2.9)))

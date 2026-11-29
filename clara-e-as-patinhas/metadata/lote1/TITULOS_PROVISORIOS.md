@@ -4,5 +4,5 @@
 | Au Au Ayra | Au Au Ayra | Woof Woof Ayra | Guau Guau Ayra | sem conflito direto encontrado |
 | Miau Miau Milo | Miau Miau Milo | **Milo the Kitty Says Meow** (provisório) | Miau Miau Milo | "Meow Meow Milo" já existe no YouTube |
 | Naná Patinhas | Naná Patinhas | Nana, Little Paws | Nana, Patitas | sem conflito direto encontrado |
-| Pula Pula Pandora | (em espera: A × C) | Jump Jump Pandora | Salta Salta Pandora | |
-| Toby Gira Girou | (em espera: gancho/título — "Quando a Gira Girou") | | | |
+| Pula Pula Pandora | Pula Pula Pandora (refrão C) | Jump, Jump, Pandora! | ¡Brinca, Brinca, Pandora! | ES trocado de "Salta" para "Brinca" (evita eco de "Salta, Salta Sem Parar") |
+| ~~Toby Gira Girou~~ → Roda, Roda, Toby | Roda, Roda, Toby (refrão B) | Twirly-Whirly Toby | ¡Gira, Gira, Toby! | gancho trocado por decisão do proprietário; final "Tchau, tchau, Toby!" |
