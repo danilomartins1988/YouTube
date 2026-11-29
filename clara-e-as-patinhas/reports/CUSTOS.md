@@ -146,3 +146,9 @@ Pod encerrado (terminate).
 | 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração full pt_v1, 110 s | ~1652 créditos (estimado) | ~US$ 0.28 (preço de lista API; débito real no plano do proprietário) |
 | 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração chorus en, 12 s | ~174 créditos (estimado) | ~US$ 0.03 (preço de lista API; débito real no plano do proprietário) |
 | 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração full en_v1, 110 s | ~1652 créditos (estimado) | ~US$ 0.28 (preço de lista API; débito real no plano do proprietário) |
+| 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração chorus es, 12 s | ~174 créditos (estimado) | ~US$ 0.03 (preço de lista API; débito real no plano do proprietário) |
+| 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração full es_v1, 110 s | ~1652 créditos (estimado) | ~US$ 0.28 (preço de lista API; débito real no plano do proprietário) |
+| 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração chorus en_v2, 12 s | ~174 créditos (estimado) | ~US$ 0.03 (preço de lista API; débito real no plano do proprietário) |
+| 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração chorus en_v3, 12 s | ~174 créditos (estimado) | ~US$ 0.03 (preço de lista API; débito real no plano do proprietário) |
+| 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração chorus en_v4, 12 s | ~174 créditos (estimado) | ~US$ 0.03 (preço de lista API; débito real no plano do proprietário) |
+| 2026-11-29 | ElevenLabs Eleven Music (music_v2_5) | 1 geração chorus en_v5, 14 s | ~206 créditos (estimado) | ~US$ 0.03 (preço de lista API; débito real no plano do proprietário) |
