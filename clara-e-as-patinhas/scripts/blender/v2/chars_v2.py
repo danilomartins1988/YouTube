@@ -393,6 +393,14 @@ def build_dog_v2(name, C):
     for o in [body] + [n for n, _, _ in rigid_fur]:
         ss = o.modifiers.new('subd', 'SUBSURF'); ss.levels = 0; ss.render_levels = 1
     arm.scale = v1.scale.copy(); arm['canon'] = f'{name}_v2'
+    # particle 'object align' velocity ignores the emitter's scale -> rescale it so strands keep their calibrated length
+    sc_ = v1.scale[0]
+    for o in [body] + [n for n, _, _ in rigid_fur]:
+        for ps in o.particle_systems:
+            ps.settings.object_align_factor = tuple(v * sc_ for v in ps.settings.object_align_factor)
+    for o in [body] + [n for n, _, _ in rigid_fur]:
+        for md in [m for m in o.modifiers if m.type == 'PARTICLE_SYSTEM']:
+            print('FURCHK', o.name, md.name, round(strand_p95(o, md.name) or 0, 4), flush=True)
     hide_v1(name)
     return arm
 
@@ -437,7 +445,32 @@ def add_fur(o, d, lmax, low=False, group=None):
     while o.modifiers.find(ps_mod.name) > 1:
         bpy.context.view_layer.objects.active = o
         o.modifiers.move(o.modifiers.find(ps_mod.name), o.modifiers.find(ps_mod.name) - 1)
+    # calibrate: with 'advanced' hair the emission velocities (object align) make the real strands much longer than
+    # hair_length says, so measure the evaluated strands (object space, 95th percentile) and rescale until = L
+    for it in range(8):
+        p95 = strand_p95(o, ps_mod.name)
+        print('FURCAL', o.name, ps_mod.name, it, round(L, 4), round(p95 or 0, 4), flush=True)
+        if not p95:
+            break
+        st.normal_factor *= L / p95; st.factor_random *= L / p95
+        st.object_align_factor = tuple(v * L / p95 for v in st.object_align_factor)
+        if abs(p95 / L - 1) < 0.05:
+            break
     return ps
+
+
+def strand_p95(o, modname):
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get(); ev = o.evaluated_get(dg)
+    md = ev.modifiers[modname]; ps = md.particle_system
+    Ls = []
+    for p in list(ps.particles)[:800]:
+        k = p.hair_keys
+        if len(k) > 1:
+            Ls.append((k[-1].co_object(ev, md, p) - k[0].co_object(ev, md, p)).length)
+    if not Ls:
+        return None
+    Ls.sort(); return Ls[int(len(Ls) * 0.95)]
 
 
 def whiskers(arm, body, cfg, C):
